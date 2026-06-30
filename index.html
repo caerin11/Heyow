@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Novel Kanna ✨</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Trebuchet MS", sans-serif;
+    }
+    
+    body {
+      background: url("background.jpg") center/cover no-repeat;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    #game {
+      width: 900px;
+      max-width: 95%;
+    }
+    
+    #character {
+      width: 320px;
+      display: block;
+      margin: auto;
+      margin-bottom: 20px;
+      transition: .3s;
+    }
+    
+    #dialogBox {
+      background: rgba(255, 255, 255, .85);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, .2);
+    }
+    
+    #name {
+      color: #ff5ca8;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    
+    #dialog {
+      margin-top: 15px;
+      font-size: 22px;
+      min-height: 80px;
+      line-height: 1.5;
+    }
+    
+    button {
+      margin-top: 20px;
+      float: right;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 15px;
+      background: #ff8fc4;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    
+    button:hover {
+      background: #ff6aac;
+    }
+  </style>
+</head>
+
+<body>
+  
+  <div id="game">
+    
+    <img id="character" src="fey.jpg">
+    
+    <div id="dialogBox">
+      
+      <div id="name"></div>
+      
+      <div id="dialog"></div>
+      
+      <button onclick="next()">Next ▶</button>
+      
+    </div>
+    
+  </div>
+  
+  <script>
+    const cerita = [
+      
+      {
+        nama: "???",
+        gambar: "IMG_20260630_193652.jpg",
+        dialog: "heyoow >>>"
+      },
+      
+      {
+        nama: "???",
+        gambar: "IMG_20260630_191521.jpg",
+        dialog: "selamat pagi, siang, sore, malam. semoga masih sehat aman damai sentosa yak."
+      },
+      
+      {
+        nama: "???",
+        gambar: "IMG_20260630_191627.jpg",
+        dialog: "jadii, aku to the point aja ya. MOHON MAAF SEGEDE GEDENYA🤧🤧 kalo sejauh ini, atau sampai beberapa waktu ini fae udah bikin devon ngga nyaman atau mungkin overthinking (?) soooo sorryy. Fae juga kayaknya ada salah paham jadi biar ga kusut mending dilurusin😔🙏"
+      },
+      
+      {
+        nama: "???",
+        gambar: "IMG_20260630_191735.jpg",
+        dialog: "okey fae bikin per point aja ya. (1) fae ngga suka sama daniel. FOR WHAT BRO?!😭 atau mungkin devon kira fae suka sama lanang lain, jadi, engga ya. kalo mungkin beberapa waktu lalu fae 'agak' dekat samanya itu karna jujur fae kurang nyaman aja devon gitu juga sama 'mereka' jadi itu balas dendam ya bro :v"
+      },
+      
+      {
+        nama: "???",
+        gambar: "IMG_20260630_191703.jpg",
+        dialog: "(2) fae bukannya benci devon akrab sama mereka, fae senang kok devon bisa bergaul tapi buat yang kemarin itu waktu devon makan makan sama mereka fae ngiranya devon marah ke fae sampe ga ngajakk🤧 jadi fae kit heart bukan karna devon hang out sama mereka tapi karna FAE GA DIAJAK tapi fae udah nanya kok ke orang stef ternyata mereka yang maksa devon datang, bukan devon yang adain acaranya (?) cmiiw"
+      }, 
+      
+      {
+        nama: "???",
+        gambar: "IMG_20260630_191551.jpg",
+        dialog: "(3) fae orangnya suka bercanda. Dulu ada sempat fae bercanda tapi devon bawaannya seirus mungkin devon udah lupa tapi sejak hari itu lah sikap fae agak berubah, A BIG SORRYY😔 mungkin fae yang berlebihan jadi maaf ya, fae bakal berusaha jadi lebih baik! "
+      }, 
+      
+      {
+        nama: "???",
+        gambar: "IMG_20260630_193207.jpg",
+        dialog: "however, the day u confess to me, that was my 12 episode fr. Semua hadiah dari devon bakal fae pakai plus fae jaga dengan baik. Makasi banyak karna devon selalu mendoakan cita cita dan harapan fae, begitu juga dengan devon, semoga semua harapan, tujuan, dan cita cita devon tergapai dan semoga devon bisa bersukacita dalam Tuhan😇 well, it's okay if you fall to another girl but just know that after you, I wont like anyone else. I'm sure you deserve someone better, sweetheart🫂"
+      }
+      
+    ];
+    
+    let index = 0;
+    
+    const nama = document.getElementById("name");
+    const dialog = document.getElementById("dialog");
+    const gambar = document.getElementById("character");
+    
+    function tampil() {
+      
+      nama.innerHTML = cerita[index].nama;
+      gambar.src = cerita[index].gambar;
+      
+      let teks = cerita[index].dialog;
+      
+      dialog.innerHTML = "";
+      let i = 0;
+      
+      let ketik = setInterval(() => {
+        
+        dialog.innerHTML += teks.charAt(i);
+        
+        i++;
+        
+        if (i >= teks.length)
+          clearInterval(ketik);
+        
+      }, 35);
+      
+    }
+    
+    function next() {
+      
+      if (index < cerita.length - 1) {
+        
+        index++;
+        
+        tampil();
+        
+      }
+      else {
+        
+        alert("fae bikin ini bukan karna disuruh kok, ini asli fae sendiri yang mau. jadii, apakah api kita tetap menyala? ");
+        
+      }
+      
+    }
+    
+    tampil();
+  </script>
+  
+</body>
+
+</html>
